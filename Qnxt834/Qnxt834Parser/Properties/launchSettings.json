@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "Qnxt834Parser": {
+      "commandName": "Project",
+      "commandLineArgs": "-c \"Server=tcp:107.191.242.82,11004;Initial Catalog=PLANDATA;User Id=PSMETLNPRD;password=ZMYS2zmys6#\" -s E:\\Files\\834 -t E:\\Files\\834\\Updated -f 1"
+    }
+  }
+}

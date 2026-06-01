@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "835ParserConsole": {
+      "commandName": "Project",
+      "commandLineArgs": "-s \"D:\\files\\835\\Medicaid\" -t \"d:\\files\\Processed\" -m \"d:\\files\\835\\OneFile\" -c \"Server=.;Initial Catalog=835;user id=Admin834;password=@dm!n834PSM;\" -f 2  -i false -x \"Server=Psm-srv-21,50944;Initial Catalog=NetworkX;Trusted_Connection=true;\""
+    }
+  }
+}

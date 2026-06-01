@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "MembershipLoader": {
+      "commandName": "Project",
+      "commandLineArgs": "-cs 'Server=.;Initial Catalog=834;user id=Admin834;password=@dm!n834PSM;' -f 2"
+    }
+  }
+}
