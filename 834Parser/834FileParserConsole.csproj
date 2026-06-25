@@ -5,8 +5,15 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-  </PropertyGroup>
 
+  </PropertyGroup>
+  <PropertyGroup>
+    <Version>3.1.0</Version>
+    <AssemblyVersion>3.1.0.0</AssemblyVersion>
+    <FileVersion>3.1.0.0</FileVersion>
+
+    <PackageVersion>3.1.$([System.DateTime]::Now.ToString('yyyyMMdd'))-local.t$([System.DateTime]::Now.ToString('HHmm'))</PackageVersion>
+  </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="AptusEdiParser" Version="1.1.9" />
     <PackageReference Include="AutoMapper" Version="15.0.1" />
@@ -17,8 +24,6 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="System.Data.SqlClient" Version="4.9.0" />
   </ItemGroup>
-
-
 
   <ItemGroup>
     <Using Include="Dapper.Contrib.Extensions" />
@@ -32,5 +37,4 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
-
 </Project>

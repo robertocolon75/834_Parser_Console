@@ -32,7 +32,7 @@ namespace _834FileParserConsole
 
         //[RootCommand]
         //public  Task Run([Option("p", "Path for 834 files")] string directoryPath,[Option("cs", "ConnectionString")] string conn)
-        public Task Run(string directoryPath, string conn, string fileType)
+        public Task Run(string directoryPath, string conn, string fileType, bool splitProcess)
         {
             // var directoryPath = @"d:\files\834\SUS\";
 
@@ -53,14 +53,14 @@ namespace _834FileParserConsole
             foreach (string file in files)
             {
                 Console.WriteLine("Processing " + file);
-                ParseMe(file, schemaOnly);
+                ParseMe(file, schemaOnly, splitProcess);
                 if (schemaOnly) break;
             }
             return Task.CompletedTask;
             //Console.ReadLine();
         }
 
-        private async Task ParseMe(string filePath, bool onlySchema = false)
+        private async Task ParseMe(string filePath, bool onlySchema = false, bool splitProcess = true)
         {
             try
             {
@@ -188,16 +188,26 @@ namespace _834FileParserConsole
                 }
 
                 InterchangeControlHeader dto = mapper.Map<InterchangeControlHeader>(file);
+
                 if (Directory.Exists(fileInfo.DirectoryName + "\\Updated") == false)
                 {
                     Directory.CreateDirectory(fileInfo.DirectoryName + "\\Updated");
                 }
                 F.WriteMe_834(file, fileInfo.DirectoryName + "\\Updated\\" + fileInfo.Name + ".txt", false);
-
-                Global.IsValidFile<InterchangeControlHeaderValidator, InterchangeControlHeader>(dto, Conn);
-                //JsonDumper.DumpObjectToJsonFile(dto, path + "Maptest.json");
                 Console.WriteLine("Inserting file...");
+                if (splitProcess)
+                {
+                    var cloned834 = Edi834Normalizer.CloneAndSplitLoop2000ByLoop2300(file);
+                    if (Directory.Exists(fileInfo.DirectoryName + "\\Splitted") == false)
+                    {
+                        Directory.CreateDirectory(fileInfo.DirectoryName + "\\Splitted");
+                    }
 
+                    F.WriteMe_834(cloned834, fileInfo.DirectoryName + "\\Splitted\\" + fileInfo.Name + ".txt", false);
+
+                    Global.IsValidFile<InterchangeControlHeaderValidator, InterchangeControlHeader>(dto, Conn);
+                    //JsonDumper.DumpObjectToJsonFile(dto, path + "Maptest.json");
+                }
                 var DbInserter = new DatabaseInserter(dto);
                 DbInserter.Insert(Conn, _834.FileDateAndNumber);
                 Console.WriteLine("File inserted...");
@@ -217,6 +227,36 @@ namespace _834FileParserConsole
             {
                 Console.WriteLine(ex.Message);
             }
+        }
+
+        public static List<_Loop2000> SplitLoop2000ByLoop2300(IEnumerable<_Loop2000> source)
+        {
+            return source
+                .SelectMany(loop2000 =>
+                {
+                    var loop2300s = loop2000.Loop2300s;
+
+                    if (loop2300s == null || loop2300s.Count == 0)
+                    {
+                        return new List<_Loop2000>
+                        {
+                    loop2000.CloneBase()
+                        };
+                    }
+
+                    return loop2300s.Select(loop2300 =>
+                    {
+                        var copy2000 = loop2000.CloneBase();
+
+                        copy2000.Loop2300s = new List<_Loop2300>
+                        {
+                    loop2300.CloneBase()
+                        };
+
+                        return copy2000;
+                    });
+                })
+                .ToList();
         }
     }
 }

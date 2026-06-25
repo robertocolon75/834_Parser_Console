@@ -2,7 +2,7 @@
   "profiles": {
     "834FileParser": {
       "commandName": "Project",
-      "commandLineArgs": "-p 'd:\\files\\834\\Cambios20250924\\Debug\\' -cs 'Server=.;Initial Catalog=834;user id=Admin834;password=@dm!n834PSM;' -f 2"
+      "commandLineArgs": "-p 'D:\\IITS\\Menonita\\834\\' -cs 'Server=.;Initial Catalog=834;user id=Admin834;password=@dm!n834PSM;' -f 2"
     }
   }
 }

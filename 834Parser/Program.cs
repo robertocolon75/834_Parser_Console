@@ -58,9 +58,11 @@ namespace DriverAssigner
             string connectionString = null;
             string fileType = null;
 
-            string commandLine = string.Join(" ", args);
-            string pattern = @"-p\s+'([^']*)'\s+-cs\s+'([^']*)'\s+-f\s+(\d)";
+            bool splitProcess = true; // default value
 
+            string commandLine = string.Join(" ", args);
+            // string pattern = @"-p\s+'([^']*)'\s+-cs\s+'([^']*)'\s+-f\s+(\d)";
+            string pattern = @"-p\s+'([^']*)'\s+-cs\s+'([^']*)'\s+-f\s+(\d)(?:\s+-split\s+(true|false))?";
             Match match = Regex.Match(commandLine, pattern);
 
             if (match.Success)
@@ -68,6 +70,11 @@ namespace DriverAssigner
                 path = match.Groups[1].Value;
                 connectionString = match.Groups[2].Value;
                 fileType = match.Groups[3].Value;
+
+                if (match.Groups[4].Success)
+                {
+                    splitProcess = bool.Parse(match.Groups[4].Value);
+                }
 
                 Console.WriteLine($"Path: {path}");
                 Console.WriteLine($"Connection String: {connectionString}");
@@ -95,7 +102,7 @@ namespace DriverAssigner
                 var app = host.Services.GetRequiredService<ProcessFile>();
 
                 //var app = new ProcessFile();
-                app.Run(path, connectionString, fileType);
+                app.Run(path, connectionString, fileType, splitProcess);
             }
             else
             {

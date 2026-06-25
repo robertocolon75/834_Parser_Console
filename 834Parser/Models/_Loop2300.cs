@@ -27,5 +27,20 @@ namespace _834FileParserConsole.Models
 
         public List<_Loop2310> Loop2310s { get; set; }
         public List<_Loop2320> Loop2320s { get; set; }
+
+        public _Loop2300 CloneBase()
+        {
+            return new _Loop2300
+            {
+                CoverageLevelCode = this.CoverageLevelCode,
+                InsuranceLineCode = this.InsuranceLineCode,
+                MaintenanceTypeCode = this.MaintenanceTypeCode,
+                PlanCoverageDescription = this.PlanCoverageDescription,
+
+                HealthCoverageDates = this.HealthCoverageDates,
+                Loop2310s = this.Loop2310s,
+                Loop2320s = this.Loop2320s
+            };
+        }
     }
 }

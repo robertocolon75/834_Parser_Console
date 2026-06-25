@@ -44,5 +44,27 @@ namespace _834FileParserConsole.Models
         //public List<_Loop2310> Loop2310s { get; set; }
         //public List<_Loop2320> Loop2320s { get; set; }
         //public List<_Loop2330> Loop2330s { get; set; }
+        public _Loop2000 CloneBase()
+        {
+            return new _Loop2000
+            {
+                DTP = this.DTP,
+                Loop2100s = this.Loop2100s,
+                Loop2300s = this.Loop2300s,
+                loop2700s = this.loop2700s,
+                SupplementalREF = this.SupplementalREF,
+
+                BenefitStatusCode = this.BenefitStatusCode,
+                EmploymentStatusCode = this.EmploymentStatusCode,
+                IndividualRelationshipCode = this.IndividualRelationshipCode,
+                MaintenanceReasonCode = this.MaintenanceReasonCode,
+                MaintenanceTypeCode = this.MaintenanceTypeCode,
+                MedicarePlanCode = this.MedicarePlanCode,
+                MemberIndividualDeathDate = this.MemberIndividualDeathDate,
+                MemberIndicator = this.MemberIndicator,
+                PeriodFormatQualifier = this.PeriodFormatQualifier,
+                Ref = this.Ref
+            };
+        }
     }
 }
